@@ -24,7 +24,7 @@ assert.match(client, /factory\(require\)/)
 
 // 2. Manifest installs a web client and injects the slot/conversation layers.
 assert.equal(pkg.name, 'dsh-composer-dock-row')
-assert.equal(pkg.version, '0.1.0')
+assert.equal(pkg.version, '0.2.0')
 assert.equal(pkg.dsh.client.platform, 'web')
 assert.ok(pkg.dsh.client.inject.includes('@deepseek-ai/dsh-client-ui-slots'))
 assert.ok(pkg.dsh.client.inject.includes('@deepseek-ai/dsh-client-ui-conversation'))
@@ -68,7 +68,8 @@ assert.match(css, /\.dshcc-row--empty \{ height: 0; margin: 0; overflow: hidden;
 assert.match(css, /\.dshcc-row--inline \{ margin-bottom: -1px; \}/)
 assert.match(css, /\.dshcc-viewport \[data-slot-item\] > \* \{ flex: 0 0 auto; \}/)
 assert.match(css, /max-width: var\(--dsh-composer-card-max-width, 100%\)/)
-assert.doesNotMatch(css, /flex-wrap: wrap/)
+const rowCss = css.slice(0, css.indexOf('.dshcc-chip'))
+assert.doesNotMatch(rowCss, /flex-wrap: wrap/)
 
 // 7. Overflow controller contract.
 assert.match(client, /scrollWidth/)

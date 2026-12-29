@@ -1,7 +1,7 @@
 {
   "name": "dsh-composer-dock-row",
-  "version": "0.1.0",
-  "description": "Shared, non-invasive, horizontally scrollable row above the DSH composer. Other plugins register buttons and menus into its child slot without moving the composer stack or DSH-Claude-Style mascot.",
+  "version": "0.2.0",
+  "description": "Shared, non-invasive, horizontally scrollable row above the DSH composer with user-customizable buttons and menus.",
   "author": "C-Joe1",
   "license": "MIT",
   "repository": {
@@ -19,7 +19,9 @@
     "composer",
     "dock",
     "toolbar",
-    "cordis"
+    "cordis",
+    "custom-buttons",
+    "custom-menu"
   ],
   "type": "module",
   "engines": {
@@ -40,7 +42,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node test/row.test.mjs"
+    "test": "node test/row.test.mjs && node test/custom.test.mjs"
   },
   "dsh": {
     "manifestVersion": 1,
