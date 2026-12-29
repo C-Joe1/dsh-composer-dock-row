@@ -1,0 +1,4 @@
+# Client-only bundle row: one empty Host entry makes the package's dsh.client half load.
+- insert:
+    - id: composer-dock-row
+      name: 'dsh-composer-dock-row'

@@ -1,0 +1,59 @@
+{
+  "name": "dsh-composer-dock-row",
+  "version": "0.1.0",
+  "description": "Shared, non-invasive, horizontally scrollable row above the DSH composer. Other plugins register buttons and menus into its child slot without moving the composer stack or DSH-Claude-Style mascot.",
+  "author": "C-Joe1",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/C-Joe1/dsh-composer-dock-row.git"
+  },
+  "homepage": "https://github.com/C-Joe1/dsh-composer-dock-row#readme",
+  "bugs": {
+    "url": "https://github.com/C-Joe1/dsh-composer-dock-row/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "composer",
+    "dock",
+    "toolbar",
+    "cordis"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.1.1-rc.2"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "CUSTOMIZATIONS.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/row.test.mjs"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  }
+}
